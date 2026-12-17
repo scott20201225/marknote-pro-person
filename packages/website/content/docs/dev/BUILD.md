@@ -1,11 +1,11 @@
 # Build Instructions
 
-**Please see our [issue tracker](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/issues) for updates on our efforts to modernize this process.**
+**Please see our [issue tracker](https://github.com/scott20201225/marknote-pro-person/issues) for updates on our efforts to modernize this process.**
 
 Clone the repository:
 
 ```
-git clone https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__.git
+git clone https://github.com/scott20201225/marknote-pro-person.git
 ```
 
 ## Container Setup

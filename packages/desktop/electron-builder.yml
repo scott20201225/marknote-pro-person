@@ -263,15 +263,15 @@ mac:
   entitlementsInherit: build/mac/entitlements.mac.plist
   extendInfo:
     NSCameraUsageDescription: "Application requests access to the device's camera."
-    NSScreenCaptureUsageDescription: "MarkNotePro Person Person Person 需要屏幕录制权限以捕获屏幕画面和支持智能截图与贴图功能。"
-    NSMicrophoneUsageDescription: "MarkNotePro Person Person Person 需要访问麦克风以支持语音与音频录制功能。"
-    NSAudioCaptureUsageDescription: "MarkNotePro Person Person Person 需要访问音频捕获以支持录屏与音频录制功能。"
+    NSScreenCaptureUsageDescription: "MarkNotePro Person 需要屏幕录制权限以捕获屏幕画面和支持智能截图与贴图功能。"
+    NSMicrophoneUsageDescription: "MarkNotePro Person 需要访问麦克风以支持语音与音频录制功能。"
+    NSAudioCaptureUsageDescription: "MarkNotePro Person 需要访问音频捕获以支持录屏与音频录制功能。"
     NSDocumentsFolderUsageDescription: "Application requests access to the user's Documents folder."
     NSDownloadsFolderUsageDescription: "Application requests access to the user's Downloads folder."
     NSDesktopFolderUsageDescription: "Application requests access to the user's Desktop folder."
-    NSLocalNetworkUsageDescription: "MarkNotePro Person Person Person 需要访问本地网络以连接 SSH/SFTP 终端服务器及本地网络服务。"
-    NSAppleEventsUsageDescription: "MarkNotePro Person Person Person 需要 Apple Events 权限以支持自动化和多应用协同。"
-    NSAccessibilityUsageDescription: "MarkNotePro Person Person Person 需要辅助功能权限以支持全局快捷键与跨应用截图贴图协同。"
+    NSLocalNetworkUsageDescription: "MarkNotePro Person 需要访问本地网络以连接 SSH/SFTP 终端服务器及本地网络服务。"
+    NSAppleEventsUsageDescription: "MarkNotePro Person 需要 Apple Events 权限以支持自动化和多应用协同。"
+    NSAccessibilityUsageDescription: "MarkNotePro Person 需要辅助功能权限以支持全局快捷键与跨应用截图贴图协同。"
   icon: static/icon.icns
   notarize: false
   target:
@@ -290,7 +290,7 @@ dmg:
 linux:
   artifactName: 'marknotepro-person-linux-${arch}-${version}.${ext}'
   executableName: 'marknotepro-person'
-  description: 'MarkNotePro Person (Personal Edition) Person (Personal Edition) Person (Personal Edition) is a local-first note app for organizing local notes.'
+  description: 'MarkNotePro Person (Personal Edition) is a local-first note app for organizing local notes.'
   maintainer: 'ScottCheng'
   category: 'Office;TextEditor;Utility'
   mimeTypes:

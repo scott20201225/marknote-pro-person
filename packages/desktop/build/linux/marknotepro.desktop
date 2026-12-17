@@ -7,7 +7,7 @@ Type=Application
 Icon=marknotepro
 Categories=Office;TextEditor;Utility;
 Keywords=marknotepro-person;
-StartupWMClass=marknotepro-person-person
+StartupWMClass=marknotepro-person
 Actions=NewWindow;
 
 [Desktop Action NewWindow]

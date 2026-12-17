@@ -20,11 +20,11 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-Non--Commercial%20%7C%20Commercial%20Auth-blue.svg" alt="LICENSE">
   </a>
-  <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases">
-    <img src="https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/total.svg" alt="total download">
+  <a href="https://github.com/scott20201225/marknote-pro-person/releases">
+    <img src="https://img.shields.io/github/downloads/scott20201225/marknote-pro-person/total.svg" alt="total download">
   </a>
-  <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest">
-    <img src="https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/latest/total.svg" alt="latest download">
+  <a href="https://github.com/scott20201225/marknote-pro-person/releases/latest">
+    <img src="https://img.shields.io/github/downloads/scott20201225/marknote-pro-person/latest/total.svg" alt="latest download">
   </a>
   <a href="">
     <img src="https://img.shields.io/badge/Gitee-国内镜像仓库-red.svg?logo=gitee" alt="Gitee 镜像">
@@ -63,7 +63,7 @@
 
 **MarkNotePro** 首先是一款**本地优先的结构化笔记软件**：左侧围绕「工作区 → 分区组（支持子组）→ 分区 → 文档」沉淀长期知识资产，主动过滤工程杂项干扰；右侧则集成了多模态编辑器、KDBX 密码与运维终端、局域网互传及 Git 工作台能力。
 
-姊妹项目 **[MarkTextPro](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__)** 则定位于**本地开放式文档管理器**：完整保留原生真实目录树，适合代码仓库与工作区外独立文档的敏捷打开与批注。同一项目目录在两款产品中的视图对比如下：
+姊妹项目 **[MarkTextPro](https://github.com/scott20201225/marktext-pro-person)** 则定位于**本地开放式文档管理器**：完整保留原生真实目录树，适合代码仓库与工作区外独立文档的敏捷打开与批注。同一项目目录在两款产品中的视图对比如下：
 
 <table>
   <tr>
@@ -80,13 +80,13 @@
   </tr>
 </table>
 
-| 维度 | MarkNotePro（本仓库） | [MarkTextPro](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__)（姊妹项目） |
+| 维度 | MarkNotePro（本仓库） | [MarkTextPro](https://github.com/scott20201225/marktext-pro-person)（姊妹项目） |
 | --- | --- | --- |
 | **核心定位** | **本地结构化笔记**（体系化知识沉淀） | **本地开放式文档**（真实目录与外部独立文件处理） |
 | **组织模型** | 笔记工作区、分区组（支持子组）、分区与文档，支持 Tree / List 双视图 | 开放文件系统，完整展示真实目录，支持打开工作区外独立文件 |
 | **适用场景** | 个人长期知识库、体系化笔记、团队研发文档、本地凭据与资料归档 | 代码仓库协作、项目文档编辑、自由文件夹与临时多模态文件处理 |
 | **工作台底座** | 共享同一套离线多模态引擎、KDBX/2FA/SSH 工作台、Git 集成与局域网互传套件 | 同左 |
-| **仓库与下载** | [GitHub Releases](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest) | [GitHub Releases](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/releases/latest) |
+| **仓库与下载** | [GitHub Releases](https://github.com/scott20201225/marknote-pro-person/releases/latest) | [GitHub Releases](https://github.com/scott20201225/marktext-pro-person/releases/latest) |
 
 ## 核心能力矩阵
 
@@ -152,7 +152,7 @@ flowchart LR
 
 ![platform](https://img.shields.io/static/v1.svg?label=Platform&message=Linux%20x64%20|%20macOS%20x64%2Farm64%20|%20Windows%20x64%2Farm64&style=for-the-badge)
 
-- **GitHub Releases 官方下载**：[https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest)
+- **GitHub Releases 官方下载**：[https://github.com/scott20201225/marknote-pro-person/releases/latest](https://github.com/scott20201225/marknote-pro-person/releases/latest)
 - **Gitee 国内镜像**：[)
 - **安装包命名**：macOS `marknotepro-mac-(arm64|x64)-%version%.dmg` · Windows `marknotepro-win-(x64|arm64)-%version%-setup.exe` · Linux `deb / rpm / snap / tar.gz`
 
