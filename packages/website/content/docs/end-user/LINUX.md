@@ -2,7 +2,7 @@
 
 ## AppImage
 
-[Download the AppImage](https://github.com/scott20201225/marknote-pro/releases/latest) and type the following:
+[Download the AppImage](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest) and type the following:
 
 1. `chmod +x marknotepro-%version%-x86_64.AppImage`
 2. `./marknotepro-%version%-x86_64.AppImage`
@@ -14,10 +14,10 @@ You cannot really install an AppImage. It's a file which can run directly after 
 
 #### Desktop file creation
 
-See [example desktop file](https://github.com/scott20201225/marknote-pro/blob/main/packages/desktop/build/linux/marknotepro.desktop).
+See [example desktop file](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/blob/main/packages/desktop/build/linux/marknotepro.desktop).
 
 ```bash
-$ curl -L https://raw.githubusercontent.com/scott20201225/marknote-pro/main/packages/desktop/build/linux/marknotepro.desktop -o $HOME/.local/share/applications/marknotepro.desktop
+$ curl -L https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/packages/desktop/build/linux/marknotepro.desktop -o $HOME/.local/share/applications/marknotepro.desktop
 
 # Update the Exec in desktop file to your real marknotepro command. Specify Path if necessary.
 $ vim $HOME/.local/share/applications/marknotepro.desktop
@@ -52,7 +52,7 @@ You can integrate the AppImage into the system via [AppImageLauncher](https://gi
 
 ## Binary
 
-You can download the latest `marknotepro-%version%.tar.gz` package from the [release page](https://github.com/scott20201225/marknote-pro/releases/latest). You may need to install electron dependencies.
+You can download the latest `marknotepro-%version%.tar.gz` package from the [release page](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest). You may need to install electron dependencies.
 
 ## Arch User Repository
 

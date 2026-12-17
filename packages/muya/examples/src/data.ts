@@ -185,11 +185,11 @@ Reference image: ![marknotepro logo small][img].
 
 Inline image:
 
-![marknotepro logo](https://raw.githubusercontent.com/scott20201225/marknote-pro/main/static/icon.png "marknotepro icon")
+![marknotepro logo](https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/static/icon.png "marknotepro icon")
 
 [wiki]: https://en.wikipedia.org "Wikipedia"
 [example]: https://example.com "Example"
-[img]: https://raw.githubusercontent.com/scott20201225/marknote-pro/main/static/logo-96px.png "marknotepro logo 96px"
+[img]: https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/static/logo-96px.png "marknotepro logo 96px"
 
 # 5. Inline HTML
 

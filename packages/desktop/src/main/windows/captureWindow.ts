@@ -157,7 +157,7 @@ export class CaptureWindowManager {
 
         if (isOsx) {
           // On macOS, desktopCapturer.getSources() triggers macOS's native system permission prompt:
-          // '"MarkNotePro" wants to record this computer\'s screen and audio. [Open System Settings] [Deny]'
+          // '"MarkNotePro Person" wants to record this computer\'s screen and audio. [Open System Settings] [Deny]'
           // On the first attempt, do NOT show a redundant blocking modal dialog that collides with the system prompt!
           if (!this._hasPromptedSystemPermission) {
             this._hasPromptedSystemPermission = true
@@ -170,13 +170,13 @@ export class CaptureWindowManager {
         if (accessStatus === 'denied' || !isOsx) {
           const res = await dialog.showMessageBox({
             type: 'warning',
-            title: 'MarkNotePro 截图权限提示',
+            title: 'MarkNotePro Person 截图权限提示',
             message: '未获得系统屏幕录制权限，无法截取屏幕。',
             detail:
-              'MarkNotePro 需要屏幕录制权限以捕获屏幕画面：\n\n' +
+              'MarkNotePro Person 需要屏幕录制权限以捕获屏幕画面：\n\n' +
               '1. 请前往「系统设置 -> 隐私与安全 -> 屏幕与系统音频录制」；\n' +
-              '2. 开启 MarkNotePro 的访问开关；\n' +
-              '3. ⚠️ 重要：macOS 机制要求开启后必须完全退出并重新启动 MarkNotePro 才能生效。',
+              '2. 开启 MarkNotePro Person 的访问开关；\n' +
+              '3. ⚠️ 重要：macOS 机制要求开启后必须完全退出并重新启动 MarkNotePro Person 才能生效。',
             buttons: ['打开系统设置', '稍后再说'],
             defaultId: 0,
             cancelId: 1

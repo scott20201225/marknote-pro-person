@@ -80,7 +80,7 @@ ${licenseText}
   const output = `# Third Party Notices
 -------------------------------------------------
 
-This file contains all third-party packages and embedded applications that are bundled and shipped with MarkNotePro.
+This file contains all third-party packages and embedded applications that are bundled and shipped with MarkNotePro Person.
 
 -------------------------------------------------
 # Summary

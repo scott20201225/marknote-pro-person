@@ -84,7 +84,7 @@ let githubDesktopMenu = buildDefaultMenu(currentMenuLabels)
 const GITHUB_DESKTOP_THEME_CHANNEL = 'marknotepro-theme-updated'
 const GITHUB_DESKTOP_LOCALE_CHANNEL = 'marknotepro-locale-updated'
 
-const APP_GITHUB_AUTH_PROTOCOL = 'marknotepro-github-auth'
+const APP_GITHUB_AUTH_PROTOCOL = 'marknotepro-person-github-auth'
 
 const githubDesktopProtocols = [
   APP_GITHUB_AUTH_PROTOCOL,

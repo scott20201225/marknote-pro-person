@@ -235,18 +235,18 @@ Note that placement of achors is arbitrary, you can put them anywhere you want, 
 Images have a similar syntax to links but include a preceding exclamation point.
 
 ```markdown
-![MarkNotePro](https://raw.githubusercontent.com/scott20201225/marknote-pro/main/packages/website/public/docs/assets/marknotepro.png)
+![MarkNotePro](https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/packages/website/public/docs/assets/marknotepro.png)
 ```
 
-![MarkNotePro](https://raw.githubusercontent.com/scott20201225/marknote-pro/main/packages/website/public/docs/assets/marknotepro.png)
+![MarkNotePro](https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/packages/website/public/docs/assets/marknotepro.png)
 
 or
 
 ```markdown
-![Alt text](https://raw.githubusercontent.com/scott20201225/marknote-pro/main/packages/website/public/docs/assets/marknotepro.png "MarkNotePro logo")
+![Alt text](https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/packages/website/public/docs/assets/marknotepro.png "MarkNotePro logo")
 ```
 
-![Alt text](https://raw.githubusercontent.com/scott20201225/marknote-pro/main/packages/website/public/docs/assets/marknotepro.png "MarkNotePro logo")
+![Alt text](https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/packages/website/public/docs/assets/marknotepro.png "MarkNotePro logo")
 
 Like links, Images also have a footnote style syntax
 
@@ -258,10 +258,10 @@ Like links, Images also have a footnote style syntax
 
 With a reference later in the document defining the URL location:
 
-[id]: https://raw.githubusercontent.com/scott20201225/marknote-pro/main/packages/website/public/docs/assets/marknotepro.png  "MarkNotePro logo"
+[id]: https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/packages/website/public/docs/assets/marknotepro.png  "MarkNotePro logo"
 
 ```markdown
-[id]: https://raw.githubusercontent.com/scott20201225/marknote-pro/main/packages/website/public/docs/assets/marknotepro.png  "MarkNotePro logo"
+[id]: https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/main/packages/website/public/docs/assets/marknotepro.png  "MarkNotePro logo"
 ```
 
 <br>

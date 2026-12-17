@@ -3,8 +3,8 @@
 <h1 align="center">MarkNotePro</h1>
 
 <div align="center">
-  <a href="https://twitter.com/intent/tweet?via=scott20201225&url=https://github.com/scott20201225/marknote-pro/&text=What%20do%20you%20want%20to%20say%20to%20app?&hashtags=happyMarkNotePro">
-    <img src="https://img.shields.io/twitter/url/https/github.com/scott20201225/marknote-pro.svg?style=for-the-badge" alt="twitter">
+  <a href="https://twitter.com/intent/tweet?via=scott20201225&url=https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/&text=What%20do%20you%20want%20to%20say%20to%20app?&hashtags=happyMarkNotePro">
+    <img src="https://img.shields.io/twitter/url/https/github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__.svg?style=for-the-badge" alt="twitter">
   </a>
 </div>
 <div align="center">
@@ -18,15 +18,15 @@
 <div align="center">
   <!-- License -->
   <a href="../../LICENSE">
-    <img src="https://img.shields.io/github/license/scott20201225/marknote-pro.svg" alt="LICENSE">
+    <img src="https://img.shields.io/github/license/__TEMP_KEEP_scott20201225/marknote-pro-person-person__.svg" alt="LICENSE">
   </a>
   <!-- Downloads total -->
-  <a href="https://github.com/scott20201225/marknote-pro/releases">
-    <img src="https://img.shields.io/github/downloads/scott20201225/marknote-pro/total.svg" alt="total download">
+  <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases">
+    <img src="https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/total.svg" alt="total download">
   </a>
   <!-- Downloads latest release -->
-  <a href="https://github.com/scott20201225/marknote-pro/releases/latest">
-    <img src="https://img.shields.io/github/downloads/scott20201225/marknote-pro/v0.17.1/total.svg" alt="latest download">
+  <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest">
+    <img src="https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/v0.17.1/total.svg" alt="latest download">
   </a>
   <!-- sponsors -->
   <a href="https://github.com/sponsors/scott20201225">
@@ -36,23 +36,23 @@
 
 <div align="center">
   <h3>
-    <a href="https://github.com/scott20201225/marknote-pro">
+    <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__">
       Website
     </a>
     <span> | </span>
-    <a href="https://github.com/scott20201225/marknote-pro#features">
+    <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__#features">
       功能
     </a>
     <span> | </span>
-    <a href="https://github.com/scott20201225/marknote-pro#download-and-installation">
+    <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__#download-and-installation">
       下载与安装
     </a>
     <span> | </span>
-    <a href="https://github.com/scott20201225/marknote-pro#development">
+    <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__#development">
       开发
     </a>
     <span> | </span>
-    <a href="https://github.com/scott20201225/marknote-pro#contribution">
+    <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__#contribution">
       贡献
     </a>
   </h3>
@@ -98,7 +98,7 @@
 <div align="center">
   <sub>这款 Markdown 编辑器由
     <a href="https://github.com/Jocs">Jocs</a> 和
-    <a href="https://github.com/scott20201225/marknote-pro/graphs/contributors">
+    <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/graphs/contributors">
       贡献者们
     </a>
     用 ❤︎ 构建。</sub>
@@ -137,13 +137,13 @@ MarkNotePro 是一款由社区支持驱动的开源 Markdown 编辑器。如果 
 
 | ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/mac-pass-sm.png)                                                                                                  | ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/windows-pass-sm.png)                                                                                                          | ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/linux-pass-sm.png)                                                                                                                        |
 |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| [![latest version](https://img.shields.io/github/downloads/scott20201225/marknote-pro/latest/marknotepro-x64.dmg.svg)](https://github.com/scott20201225/marknote-pro/releases/download/v0.17.1/marknotepro-x64.dmg) | [![latest version](https://img.shields.io/github/downloads/scott20201225/marknote-pro/latest/marknotepro-setup.exe.svg)](https://github.com/scott20201225/marknote-pro/releases/download/v0.17.1/marknotepro-setup.exe) | [![latest version](https://img.shields.io/github/downloads/scott20201225/marknote-pro/latest/marknotepro-x86_64.AppImage.svg)](https://github.com/scott20201225/marknote-pro/releases/download/v0.17.1/marknotepro-x86_64.AppImage) |
+| [![latest version](https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/latest/marknotepro-x64.dmg.svg)](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/download/v0.17.1/marknotepro-x64.dmg) | [![latest version](https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/latest/marknotepro-setup.exe.svg)](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/download/v0.17.1/marknotepro-setup.exe) | [![latest version](https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/latest/marknotepro-x86_64.AppImage.svg)](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/download/v0.17.1/marknotepro-x86_64.AppImage) |
 
 想了解最新版本的新功能？请参阅 [CHANGELOG](../CHANGELOG.md)。
 
 #### macOS
 
-你可以从[发布页](https://github.com/scott20201225/marknote-pro/releases/latest)下载最新的 `marknotepro-%version%.dmg`，或通过 [**homebrew cask**](https://github.com/caskroom/homebrew-cask) 安装 MarkNotePro。使用 Homebrew-Cask 只需先安装 [Homebrew](https://brew.sh/)。
+你可以从[发布页](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest)下载最新的 `marknotepro-%version%.dmg`，或通过 [**homebrew cask**](https://github.com/caskroom/homebrew-cask) 安装 MarkNotePro。使用 Homebrew-Cask 只需先安装 [Homebrew](https://brew.sh/)。
 
 ```bash
 brew install --cask marknotepro
@@ -171,7 +171,7 @@ winget install marknotepro
 
 #### 其他
 
-所有 Linux、macOS 和 Windows 的二进制文件均可从[发布页](https://github.com/scott20201225/marknote-pro/releases/latest)下载。如果你的系统没有对应版本，请提交 [issue](https://github.com/scott20201225/marknote-pro/issues)。
+所有 Linux、macOS 和 Windows 的二进制文件均可从[发布页](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest)下载。如果你的系统没有对应版本，请提交 [issue](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/issues)。
 
 ## 开发
 
@@ -184,14 +184,14 @@ winget install marknotepro
 
 ## 贡献
 
-MarkNotePro 正在开发中，请在提交 pull request 之前确保阅读[贡献指南](../../.github/CONTRIBUTING.md)。想为 MarkNotePro 添加新功能？请参阅我们的[路线图](https://github.com/scott20201225/marknote-pro/projects)和开放 issue。
+MarkNotePro 正在开发中，请在提交 pull request 之前确保阅读[贡献指南](../../.github/CONTRIBUTING.md)。想为 MarkNotePro 添加新功能？请参阅我们的[路线图](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/projects)和开放 issue。
 
 
 ## 贡献者
 
-感谢所有已经为 MarkNotePro 做出贡献的人[[贡献者](https://github.com/scott20201225/marknote-pro/graphs/contributors)]。
+感谢所有已经为 MarkNotePro 做出贡献的人[[贡献者](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/graphs/contributors)]。
 
-<a href="https://github.com/scott20201225/marknote-pro/graphs/contributors"><img src="https://github.com/sponsors/scott20201225/contributors.svg?width=890" /></a>
+<a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/graphs/contributors"><img src="https://github.com/sponsors/scott20201225/contributors.svg?width=890" /></a>
 
 ## 许可证与商业授权
 

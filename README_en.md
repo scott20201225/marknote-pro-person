@@ -20,13 +20,13 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-Non--Commercial%20%7C%20Commercial%20Auth-blue.svg" alt="LICENSE">
   </a>
-  <a href="https://github.com/scott20201225/marknote-pro/releases">
-    <img src="https://img.shields.io/github/downloads/scott20201225/marknote-pro/total.svg" alt="total download">
+  <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases">
+    <img src="https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/total.svg" alt="total download">
   </a>
-  <a href="https://github.com/scott20201225/marknote-pro/releases/latest">
-    <img src="https://img.shields.io/github/downloads/scott20201225/marknote-pro/latest/total.svg" alt="latest download">
+  <a href="https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest">
+    <img src="https://img.shields.io/github/downloads/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/latest/total.svg" alt="latest download">
   </a>
-  <a href="https://gitee.com/cmflovekm/marknote-pro">
+  <a href="">
     <img src="https://img.shields.io/badge/Gitee-Mirror%20Repo-red.svg?logo=gitee" alt="Gitee Mirror">
   </a>
 </div>
@@ -63,7 +63,7 @@ A complete overview covering local structured notes, Markdown & enhanced tables,
 
 **MarkNotePro** is first and foremost a **local-first structured note-taking app**: the left sidebar manages long-term knowledge assets through a **Workspace → Section Group (nested) → Section → Document** hierarchy while filtering out engineering clutter, while the right pane integrates multimodal editors, KDBX/SSH security workbench tools, LAN file sharing, and Git synchronization.
 
-Its sibling **[MarkTextPro](https://github.com/scott20201225/marktext-pro)** is a **local open-filesystem document editor** that preserves authentic folder trees for codebases and standalone external files. Visual comparison of the same directory opened in both products:
+Its sibling **[MarkTextPro](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__)** is a **local open-filesystem document editor** that preserves authentic folder trees for codebases and standalone external files. Visual comparison of the same directory opened in both products:
 
 <table>
   <tr>
@@ -80,13 +80,13 @@ Its sibling **[MarkTextPro](https://github.com/scott20201225/marktext-pro)** is 
   </tr>
 </table>
 
-| Dimension | MarkNotePro (This Repo) | [MarkTextPro](https://github.com/scott20201225/marktext-pro) (Sibling Project) |
+| Dimension | MarkNotePro (This Repo) | [MarkTextPro](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__) (Sibling Project) |
 | --- | --- | --- |
 | **Core Positioning** | **Local Structured Notes** (knowledge hierarchy & PKM) | **Local Open-Filesystem Docs** (raw folders & external files) |
 | **Organization** | Structured Workspace / Section Groups / Sections / Docs (Tree & List modes) | Open file system directory trees plus standalone external file editing |
 | **Best For** | Personal PKM, structured technical notes, research assets & local vaults | Code repositories, project READMEs, free folders & ad-hoc file editing |
 | **Built-in Workbench** | Identical offline engines, KDBX/2FA/SSH workbench, Git integration & LAN transfer | Same |
-| **Links** | [GitHub Releases](https://github.com/scott20201225/marknote-pro/releases/latest) · [Gitee Mirror](https://gitee.com/cmflovekm/marknote-pro) | [GitHub Releases](https://github.com/scott20201225/marktext-pro/releases/latest) · [Gitee Mirror](https://gitee.com/cmflovekm/marktext-pro) |
+| **Links** | [GitHub Releases](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest) | [GitHub Releases](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/releases/latest) |
 
 ## Core Capabilities
 
@@ -150,8 +150,8 @@ flowchart LR
 
 ![platform](https://img.shields.io/static/v1.svg?label=Platform&message=Linux%20x64%20|%20macOS%20x64%2Farm64%20|%20Windows%20x64%2Farm64&style=for-the-badge)
 
-- **GitHub Official Releases**: [https://github.com/scott20201225/marknote-pro/releases/latest](https://github.com/scott20201225/marknote-pro/releases/latest)
-- **Gitee Mirror**: [https://gitee.com/cmflovekm/marknote-pro](https://gitee.com/cmflovekm/marknote-pro)
+- **GitHub Official Releases**: [https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/releases/latest)
+- **Gitee Mirror**: [)
 - **Installers**: macOS `marknotepro-mac-(arm64|x64)-%version%.dmg` · Windows `marknotepro-win-(x64|arm64)-%version%-setup.exe` · Linux `deb / rpm / snap / tar.gz`
 
 ```bash

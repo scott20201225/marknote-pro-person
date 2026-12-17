@@ -24,7 +24,7 @@
 ### 1.4 Clone and Install
 
 ```bash
-git clone https://github.com/scott20201225/marknote-pro.git
+git clone https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__.git
 cd marknotepro
 pnpm install
 ```

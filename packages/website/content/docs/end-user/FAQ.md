@@ -10,7 +10,7 @@ MarkNotePro is a desktop application and available for:
 
 ### Is MarkNotePro open-source and free?
 
-Yes, MarkNotePro is licensed under the [MIT](https://github.com/scott20201225/marknote-pro/blob/main/LICENSE) license and completely free for everyone. The source-code is available on [GitHub](https://github.com/scott20201225/marknote-pro).
+Yes, MarkNotePro is licensed under the [MIT](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/blob/main/LICENSE) license and completely free for everyone. The source-code is available on [GitHub](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__).
 
 ### Can I use MarkNotePro as note management/taking app?
 
@@ -30,7 +30,7 @@ Yes, please see [here](PORTABLE.md) for further information.
 
 ### How can I report bugs and problems
 
-You can report bugs and problems via our [GitHub issue tracker](https://github.com/scott20201225/marknote-pro/issues). Please provide a detailed description of the problem to better solve the issue.
+You can report bugs and problems via our [GitHub issue tracker](https://github.com/__TEMP_KEEP_scott20201225/marknote-pro-person-person__/issues). Please provide a detailed description of the problem to better solve the issue.
 
 ### I cannot launch MarkNotePro on Linux (SUID sandbox)
 

@@ -94,7 +94,7 @@ ${title}.
 
 ### Version
 
-MarkNotePro: ${MARKNOTEPRO_VERSION_STRING}
+MarkNotePro Person: ${MARKNOTEPRO_VERSION_STRING}
 Operating system: ${getOSInformation()}`
         )
         break
@@ -129,7 +129,7 @@ const setupExceptionHandler = (): void => {
   // start crashReporter to save core dumps to temporary folder
   crashReporter.start({
     companyName: 'ScottCheng',
-    productName: 'MarkNotePro',
+    productName: 'MarkNotePro Person',
     submitURL: 'http://0.0.0.0/',
     uploadToServer: false,
     compress: true

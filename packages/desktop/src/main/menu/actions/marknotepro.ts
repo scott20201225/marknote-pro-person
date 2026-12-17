@@ -71,8 +71,8 @@ autoUpdater.on('update-not-available', (_info) => {
       title: isZh() ? '检查更新' : 'Check for Updates',
       message: isZh() ? '当前已是最新版本' : 'Up to Date',
       detail: isZh()
-        ? `MarkNotePro ${app.getVersion()} 目前已是最新版本。`
-        : `MarkNotePro ${app.getVersion()} is currently the newest version.`,
+        ? `MarkNotePro Person ${app.getVersion()} 目前已是最新版本。`
+        : `MarkNotePro Person ${app.getVersion()} is currently the newest version.`,
       buttons: [isZh() ? '确定' : 'OK']
     })
   }
@@ -137,7 +137,7 @@ export const checkUpdates = (browserWindow: BrowserWindow | null): void => {
     runningUpdate = true
     if (Notification.isSupported()) {
       new Notification({
-        title: 'MarkNotePro',
+        title: 'MarkNotePro Person',
         body: isZh() ? '正在检查更新…' : 'Checking for updates…'
       }).show()
     }
@@ -167,7 +167,7 @@ export const checkUpdates = (browserWindow: BrowserWindow | null): void => {
   } else {
     if (Notification.isSupported()) {
       new Notification({
-        title: 'MarkNotePro',
+        title: 'MarkNotePro Person',
         body: isZh() ? '正在检查更新…' : 'Checking for updates…'
       }).show()
     }
