@@ -26,10 +26,10 @@ const EVENT_NAME = {
 const isDrawioFile = (pathname: string): boolean =>
   path.extname(pathname).toLowerCase() === '.drawio'
 
-const isGeoGebraFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.ggb'
 
 const isMindMapFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.smm'
 const isKdbxFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.kdbx'
+const isKdbxeFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.kdbxe'
 const isPdfFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.pdf'
 
 type WatchType = 'dir' | 'file'
@@ -66,9 +66,9 @@ const add = async (
   const isMarkdown = hasMarkdownExtension(pathname)
   const isCodeOrText = hasCodeOrTextExtension(pathname)
   const isDrawing = isDrawioFile(pathname)
-  const isGeoGebra = isGeoGebraFile(pathname)
   const isMindMap = isMindMapFile(pathname)
   const isKdbx = isKdbxFile(pathname)
+  const isKdbxe = isKdbxeFile(pathname)
   const isPdf = isPdfFile(pathname)
   const isDocument = isMarkdown || isCodeOrText
   const file: {
@@ -82,9 +82,9 @@ const add = async (
     isMarkdown: boolean
     isCodeOrText: boolean
     isDrawing: boolean
-    isGeoGebra: boolean
     isMindMap: boolean
     isKdbx: boolean
+    isKdbxe: boolean
     isPdf: boolean
     data?: Awaited<ReturnType<typeof loadMarkdownFile>>
   } = {
@@ -98,9 +98,9 @@ const add = async (
     isMarkdown: isDocument,
     isCodeOrText,
     isDrawing,
-    isGeoGebra,
     isMindMap,
     isKdbx,
+    isKdbxe,
     isPdf
   }
   if (isDocument) {
@@ -126,7 +126,7 @@ const add = async (
       }
     }
   }
-  if (isDocument || isDrawing || isGeoGebra || isMindMap || isKdbx || isPdf) {
+  if (isDocument || isDrawing || isMindMap || isKdbx || isKdbxe || isPdf) {
     win.webContents.send(EVENT_NAME[type], { type: 'add', change: file })
   }
 }
@@ -165,9 +165,9 @@ const change = async (
   const isMarkdown = hasMarkdownExtension(pathname)
   const isCodeOrText = hasCodeOrTextExtension(pathname)
   const isDrawing = isDrawioFile(pathname)
-  const isGeoGebra = isGeoGebraFile(pathname)
   const isMindMap = isMindMapFile(pathname)
   const isKdbx = isKdbxFile(pathname)
+  const isKdbxe = isKdbxeFile(pathname)
   const isPdf = isPdfFile(pathname)
   const isDocument = isMarkdown || isCodeOrText
   if (isDocument) {
@@ -196,7 +196,7 @@ const change = async (
         })
       }
     }
-  } else if (isDrawing || isGeoGebra || isMindMap || isKdbx || isPdf) {
+  } else if (isDrawing || isMindMap || isKdbx || isKdbxe || isPdf) {
     try {
       const stats = await fsPromises.stat(pathname)
       win.webContents.send('mt::update-object-tree', {
@@ -305,9 +305,9 @@ class Watcher {
       hasMarkdownExtension(pathname) ||
       hasCodeOrTextExtension(pathname) ||
       isDrawioFile(pathname) ||
-      isGeoGebraFile(pathname) ||
       isMindMapFile(pathname) ||
       isKdbxFile(pathname) ||
+      isKdbxeFile(pathname) ||
       isPdfFile(pathname)
     )
   }
@@ -467,6 +467,8 @@ class Watcher {
       .on('unlink', (pathname: string) => unlink(win, pathname, type))
       .on('addDir', (pathname: string) => {
         void addDir(win, pathname, type)
+        // External folder copies and Trash restorations often arrive atomically before
+        // chokidar attaches child watchers; scan nested items after a brief settle.
         if (type === 'dir' && initialReady && pathname !== watchPath) {
           const prevTimer = pendingDirScans.get(pathname)
           if (prevTimer) clearTimeout(prevTimer)

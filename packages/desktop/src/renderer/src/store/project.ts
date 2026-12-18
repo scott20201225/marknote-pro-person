@@ -104,6 +104,7 @@ const isDrawingPath = (pathname: string): boolean => /\.drawio$/i.test(pathname)
 const isGeoGebraPath = (pathname: string): boolean => /\.ggb$/i.test(pathname)
 const isMindMapPath = (pathname: string): boolean => /\.smm$/i.test(pathname)
 const isKdbxPath = (pathname: string): boolean => /\.kdbx$/i.test(pathname)
+const isKdbxePath = (pathname: string): boolean => /\.kdbxe$/i.test(pathname)
 
 const isProjectPathMatch = (a: string, b: string): boolean => {
   if (window.fileUtils.isSamePathSync(a, b)) return true
@@ -1305,7 +1306,9 @@ export const useProjectStore = defineStore('project', () => {
             ? `${name.trim().replace(/\.smm$/i, '')}.smm`
             : isKdbxPath(src)
               ? `${name.trim().replace(/\.kdbx$/i, '')}.kdbx`
-              : isCodeText
+              : isKdbxePath(src)
+                ? `${name.trim().replace(/\.kdbxe$/i, '')}.kdbxe`
+                : isCodeText
                 ? getCodeOrTextFileRenameDestination(src, name)
                 : toStoredNoteName(name, kind)
     }

@@ -21,9 +21,9 @@ const getClassByName = (name: string): string | null => {
 }
 
 const className = computed<string[]>(() => {
-  if (/\.ggb$/i.test(props.name)) return ['geogebra-file-icon']
   if (/\.smm$/i.test(props.name)) return ['mindmap-file-icon']
   if (/\.kdbx$/i.test(props.name)) return ['kdbx-file-icon']
+  if (/\.kdbxe$/i.test(props.name)) return ['kdbxe-file-icon']
   if (/\.pdf$/i.test(props.name)) return ['pdf-file-icon']
 
   let classNames: string | null | undefined = getClassByName(
@@ -52,9 +52,9 @@ onMounted(async() => {
 </script>
 
 <template>
-  <span v-if="className[0] === 'geogebra-file-icon'" class="file-icon geogebra-file-icon">G</span>
-  <span v-else-if="className[0] === 'mindmap-file-icon'" class="file-icon mindmap-file-icon">M</span>
+  <span v-if="className[0] === 'mindmap-file-icon'" class="file-icon mindmap-file-icon">M</span>
   <span v-else-if="className[0] === 'kdbx-file-icon'" class="file-icon kdbx-file-icon">K</span>
+  <span v-else-if="className[0] === 'kdbxe-file-icon'" class="file-icon kdbxe-file-icon">KE</span>
   <span v-else-if="className[0] === 'pdf-file-icon'" class="file-icon pdf-file-icon">P</span>
   <span v-else :class="className" class="file-icon" />
 </template>
@@ -65,9 +65,9 @@ onMounted(async() => {
   margin-right: 4px;
 }
 
-.geogebra-file-icon,
 .mindmap-file-icon,
 .kdbx-file-icon,
+.kdbxe-file-icon,
 .pdf-file-icon {
   display: inline-flex;
   align-items: center;
@@ -82,12 +82,6 @@ onMounted(async() => {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
 }
 
-.geogebra-file-icon {
-  background: color-mix(in srgb, #6ca832 16%, transparent);
-  color: #6ca832;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, #6ca832 28%, transparent);
-}
-
 .mindmap-file-icon {
   background: color-mix(in srgb, #7c7ff2 16%, transparent);
   color: #7c7ff2;
@@ -98,6 +92,13 @@ onMounted(async() => {
   background: color-mix(in srgb, #d9902b 16%, transparent);
   color: #d9902b;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, #d9902b 28%, transparent);
+}
+
+.kdbxe-file-icon {
+  background: color-mix(in srgb, #10b981 16%, transparent);
+  color: #10b981;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #10b981 30%, transparent);
+  font-size: 9px;
 }
 
 .pdf-file-icon {
