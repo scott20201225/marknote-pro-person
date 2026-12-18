@@ -1,4 +1,5 @@
 import path from 'path'
+import fs from 'fs'
 import fsPromises from 'fs/promises'
 import log from 'electron-log'
 import chokidar, { type FSWatcher } from 'chokidar'
@@ -7,6 +8,7 @@ import { hasMarkdownExtension, hasCodeOrTextExtension, checkPathExcludePattern }
 import { getUniqueId } from '../utils'
 import { loadMarkdownFile } from '../filesystem/markdown'
 import { isLinux, isOsx } from '../config'
+import { unwatchDirectoriesUnder } from '../utils/imagePathAutoComplement'
 import type { BrowserWindow } from 'electron'
 import type { LineEnding } from '@shared/types/files'
 import type Preference from '../preferences'
@@ -250,6 +252,42 @@ const unlinkDir = (win: BrowserWindow, pathname: string, type: WatchType): void 
   })
 }
 
+const activeWatcherInstances = new Set<Watcher>()
+
+const isSameOrChildPath = (candidate: string, parentOrTarget: string): boolean => {
+  const normCandidate = path.normalize(candidate)
+  const normParent = path.normalize(parentOrTarget)
+  const cmpA = process.platform === 'win32' ? normCandidate.toLowerCase() : normCandidate
+  const cmpB = process.platform === 'win32' ? normParent.toLowerCase() : normParent
+  if (cmpA === cmpB) return true
+  const rel = path.relative(cmpB, cmpA)
+  return !!rel && !rel.startsWith('..') && !path.isAbsolute(rel)
+}
+
+export const withSuspendedWatchersForPath = async <T>(
+  targetPath: string,
+  task: () => Promise<T>
+): Promise<T> => {
+  unwatchDirectoriesUnder(targetPath)
+  const resumeCallbacks: Array<() => void> = []
+  for (const manager of Array.from(activeWatcherInstances)) {
+    try {
+      const resume = await manager.suspendWatchersCovering(targetPath)
+      resumeCallbacks.push(resume)
+    } catch {}
+  }
+
+  try {
+    return await task()
+  } finally {
+    for (const resume of resumeCallbacks) {
+      try {
+        resume()
+      } catch {}
+    }
+  }
+}
+
 class Watcher {
   private _preferences: Preference
   private _ignoreChangeEvents: IgnoreEntry[]
@@ -259,9 +297,86 @@ class Watcher {
     this._preferences = preferences
     this._ignoreChangeEvents = []
     this.watchers = {}
+    activeWatcherInstances.add(this)
   }
 
-  watch(win: BrowserWindow, watchPath: string, type: WatchType = 'dir'): () => void {
+  private _isSupportedWorkspaceFile(pathname: string): boolean {
+    return (
+      hasMarkdownExtension(pathname) ||
+      hasCodeOrTextExtension(pathname) ||
+      isDrawioFile(pathname) ||
+      isGeoGebraFile(pathname) ||
+      isMindMapFile(pathname) ||
+      isKdbxFile(pathname) ||
+      isPdfFile(pathname)
+    )
+  }
+
+  private _isIgnoredWorkspacePath(pathname: string, isDir: boolean): boolean {
+    if (/(?:^|[/\\])(?:node_modules|(?:.+\.asar))/.test(pathname)) {
+      return true
+    }
+    if (
+      checkPathExcludePattern(
+        pathname,
+        this._preferences.getItem<readonly string[]>('treePathExcludePatterns')
+      )
+    ) {
+      return true
+    }
+    if (isDir) return false
+    return !this._isSupportedWorkspaceFile(pathname)
+  }
+
+  private async _scanAddedDirectoryTree(
+    win: BrowserWindow,
+    dirPath: string,
+    isDisposed: () => boolean
+  ): Promise<void> {
+    if (isDisposed() || win.isDestroyed()) return
+    let entries: fs.Dirent[]
+    try {
+      entries = await fsPromises.readdir(dirPath, { withFileTypes: true })
+    } catch {
+      return
+    }
+
+    const { _preferences } = this
+    const eol = _preferences.getPreferredEol() as LineEnding
+    const {
+      autoGuessEncoding = true,
+      trimTrailingNewline = 2,
+      autoNormalizeLineEndings = false
+    } = _preferences.getAll()
+
+    for (const entry of entries) {
+      if (isDisposed() || win.isDestroyed()) return
+      const fullPath = path.join(dirPath, entry.name)
+      const isDir = entry.isDirectory()
+      if (this._isIgnoredWorkspacePath(fullPath, isDir)) continue
+      if (isDir) {
+        await addDir(win, fullPath, 'dir')
+        await this._scanAddedDirectoryTree(win, fullPath, isDisposed)
+      } else if (entry.isFile()) {
+        await add(
+          win,
+          fullPath,
+          'dir',
+          eol,
+          autoGuessEncoding,
+          trimTrailingNewline,
+          autoNormalizeLineEndings
+        ).catch(() => {})
+      }
+    }
+  }
+
+  watch(
+    win: BrowserWindow,
+    watchPath: string,
+    type: WatchType = 'dir',
+    options?: { ignoreInitial?: boolean }
+  ): () => void {
     const usePolling = isOsx ? true : this._preferences.getItem<boolean>('watcherUsePolling')
 
     const id = getUniqueId()
@@ -272,34 +387,9 @@ class Watcher {
           return /(?:^|[/\\])(?:node_modules|(?:.+\.asar))/.test(pathname)
         }
 
-        if (/(?:^|[/\\])(?:node_modules|(?:.+\.asar))/.test(pathname)) {
-          return true
-        }
-
-        if (
-          checkPathExcludePattern(
-            pathname,
-            this._preferences.getItem<readonly string[]>('treePathExcludePatterns')
-          )
-        ) {
-          return true
-        }
-        if (fileInfo.isDirectory()) {
-          return false
-        }
-        // 工作区除 Markdown 外还承载独立的 Draw.io、GeoGebra 与思维导图源文件；
-        // 必须让它们通过初始扫描和后续文件事件，才能在树与列表中建立节点。
-        return (
-          !hasMarkdownExtension(pathname) &&
-          !hasCodeOrTextExtension(pathname) &&
-          !isDrawioFile(pathname) &&
-          !isGeoGebraFile(pathname) &&
-          !isMindMapFile(pathname) &&
-          !isKdbxFile(pathname) &&
-          !isPdfFile(pathname)
-        )
+        return this._isIgnoredWorkspacePath(pathname, fileInfo.isDirectory())
       },
-      ignoreInitial: type === 'file',
+      ignoreInitial: options?.ignoreInitial ?? (type === 'file'),
       persistent: true,
       ignorePermissionErrors: true,
 
@@ -325,10 +415,15 @@ class Watcher {
     } as unknown as Parameters<typeof chokidar.watch>[1])
 
     let disposed = false
+    let initialReady = false
     let enospcReached = false
     let renameTimer: NodeJS.Timeout | null = null
+    const pendingDirScans = new Map<string, NodeJS.Timeout>()
 
     watcher
+      .on('ready', () => {
+        initialReady = true
+      })
       .on('add', async (pathname: string) => {
         if (!(await this._shouldIgnoreEvent(win.id, pathname, type, usePolling))) {
           const { _preferences } = this
@@ -370,7 +465,18 @@ class Watcher {
         }
       })
       .on('unlink', (pathname: string) => unlink(win, pathname, type))
-      .on('addDir', (pathname: string) => addDir(win, pathname, type))
+      .on('addDir', (pathname: string) => {
+        void addDir(win, pathname, type)
+        if (type === 'dir' && initialReady && pathname !== watchPath) {
+          const prevTimer = pendingDirScans.get(pathname)
+          if (prevTimer) clearTimeout(prevTimer)
+          const timer = setTimeout(() => {
+            pendingDirScans.delete(pathname)
+            void this._scanAddedDirectoryTree(win, pathname, () => disposed)
+          }, 80)
+          pendingDirScans.set(pathname, timer)
+        }
+      })
       .on('unlinkDir', (pathname: string) => unlinkDir(win, pathname, type))
       .on('raw', (event: string, subpath: string, details: unknown) => {
         if (globalThis.MARKNOTEPRO_DEBUG_VERBOSE >= 3) {
@@ -424,7 +530,11 @@ class Watcher {
         clearTimeout(renameTimer)
         renameTimer = null
       }
-      watcher.close()
+      for (const timer of pendingDirScans.values()) {
+        clearTimeout(timer)
+      }
+      pendingDirScans.clear()
+      void watcher.close()
     }
 
     this.watchers[id] = {
@@ -442,9 +552,60 @@ class Watcher {
     for (const id of Object.keys(this.watchers)) {
       const w = this.watchers[id]
       if (w.win === win && w.pathname === watchPath && w.type === type) {
-        w.watcher.close()
-        delete this.watchers[id]
+        w.close()
         break
+      }
+    }
+  }
+
+  async unwatchAsync(win: BrowserWindow, watchPath: string, type: WatchType = 'dir'): Promise<void> {
+    const closing: Array<Promise<unknown>> = []
+    for (const id of Object.keys(this.watchers)) {
+      const w = this.watchers[id]
+      if (w.win === win && w.pathname === watchPath && w.type === type) {
+        delete this.watchers[id]
+        closing.push(Promise.resolve(w.watcher.close()).catch(() => {}))
+      }
+    }
+    if (closing.length > 0) {
+      await Promise.all(closing)
+    }
+  }
+
+  async suspendWatchersCovering(targetPath: string): Promise<() => void> {
+    const suspendedDirs: Array<{ win: BrowserWindow; pathname: string }> = []
+    const closing: Array<Promise<unknown>> = []
+
+    for (const id of Object.keys(this.watchers)) {
+      const w = this.watchers[id]
+      if (w.type === 'file' && isSameOrChildPath(w.pathname, targetPath)) {
+        delete this.watchers[id]
+        closing.push(Promise.resolve(w.watcher.close()).catch(() => {}))
+      } else if (w.type === 'dir' && isSameOrChildPath(targetPath, w.pathname)) {
+        delete this.watchers[id]
+        suspendedDirs.push({ win: w.win, pathname: w.pathname })
+        closing.push(Promise.resolve(w.watcher.close()).catch(() => {}))
+      }
+    }
+
+    if (closing.length > 0) {
+      await Promise.all(closing)
+    }
+
+    return () => {
+      for (const { win, pathname } of suspendedDirs) {
+        if (win.isDestroyed()) continue
+        try {
+          if (!fs.existsSync(pathname)) continue
+        } catch {
+          continue
+        }
+        const alreadyWatched = Object.values(this.watchers).some(
+          (w) => w.win === win && w.type === 'dir' && isSameOrChildPath(w.pathname, pathname) && isSameOrChildPath(pathname, w.pathname)
+        )
+        if (!alreadyWatched) {
+          this.watch(win, pathname, 'dir', { ignoreInitial: true })
+        }
       }
     }
   }
@@ -469,6 +630,7 @@ class Watcher {
     Object.keys(this.watchers).forEach((id) => this.watchers[id].close())
     this.watchers = {}
     this._ignoreChangeEvents = []
+    activeWatcherInstances.delete(this)
   }
 
   /**
