@@ -277,7 +277,7 @@ class App {
         try {
           getCaptureWindowManager().prewarm()
         } catch {}
-      }, 1500)
+      }, 5000)
     }
 
     if (args._.length) {
