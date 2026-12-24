@@ -1,12 +1,6 @@
 <p align="center"><img src="docs/assets/logo-small.png" alt="MarkNotePro Person" width="100" height="100"></p>
 
-<h1 align="center">MarkNotePro Person (Archived · Final Release v1.4.5)</h1>
-
-> [!IMPORTANT]
-> **Project Archived / 归档迁移通知**: **MarkNotePro Person v1.4.5 is the final release**, and this repository is now **archived**.
-> Active development and all future updates (including GeoGebra math modeling & open-filesystem editing) have been unified into **[MarkTextPro Person](https://github.com/scott20201225/marktext-pro-person)**.
->
-> Your notes and attachments are stored in plain local folders (`.md`, `Attachments/`, `.drawio`, `.smm`, `.kdbx`). **No conversion or migration tool is required**—simply open your existing workspace directory in **[MarkTextPro Person](https://github.com/scott20201225/marktext-pro-person/releases/latest)** to continue editing seamlessly.
+<h1 align="center">MarkNotePro Person</h1>
 
 <div align="center">
   <strong>Local-First Markdown Note-Taking App &amp; Structured Knowledge Workbench</strong><br>
@@ -64,9 +58,9 @@ An overview centered on local Markdown note-taking with built-in complementary w
 
 ## Positioning &amp; Product Comparison
 
-> **Migration Note**: **MarkNotePro Person** concludes active maintenance at **v1.4.5 (Archived)** to consolidate development focus. Please switch to **[MarkTextPro Person](https://github.com/scott20201225/marktext-pro-person)**—your existing folders, Markdown notes, GeoGebra/Draw.io diagrams, attachments, KDBX vaults, and Git repositories work out of the box.
+**MarkNotePro Person** is a **local-first Markdown note-taking app and structured knowledge workbench**: the left sidebar organizes your Markdown knowledge base through a **Workspace → Section Group (nested) → Section → Document** hierarchy while filtering out engineering clutter, and the right pane pairs a modern Markdown editor with complementary offline editors, KDBX/SSH tooling, LAN transfer, and Git sync.
 
-Historically, **MarkNotePro Person** focused on a structured **Workspace → Section Group (nested) → Section → Document** hierarchy, whereas its active successor **[MarkTextPro Person](https://github.com/scott20201225/marktext-pro-person)** is a **local-first open-filesystem Markdown editor &amp; workbench** that preserves authentic disk folder trees without strict filesystem constraints. Visual comparison of the same directory opened in both products:
+Its sibling **[MarkTextPro Person](https://github.com/scott20201225/marktext-pro-person)** is a **local-first open-filesystem Markdown editor &amp; workbench** that preserves authentic disk folder trees for codebases and standalone files. Visual comparison of the same directory opened in both products:
 
 <table>
   <tr>
@@ -83,13 +77,13 @@ Historically, **MarkNotePro Person** focused on a structured **Workspace → Sec
   </tr>
 </table>
 
-| Dimension | MarkNotePro Person (Archived at v1.4.5) | **[MarkTextPro Person](https://github.com/scott20201225/marktext-pro-person) (Recommended · Active)** |
+| Dimension | MarkNotePro Person (This Repo) | [MarkTextPro Person](https://github.com/scott20201225/marktext-pro-person) (Sibling Project) |
 | --- | --- | --- |
 | **Core Positioning** | **Markdown Note-Taking &amp; Knowledge Workbench** (structured PKM) | **Open-Filesystem Markdown Editor &amp; Workbench** (folders &amp; repos) |
 | **Organization** | Structured Workspace / Section Groups / Sections / Markdown Notes (Tree &amp; List views) | Real disk folder trees plus standalone external Markdown &amp; workbench files |
 | **Best For** | Long-term Markdown knowledge bases, structured study/tech notes &amp; organized vaults | Code repositories, project READMEs, free folders &amp; ad-hoc Markdown editing |
 | **Complementary Workbench** | Shared offline engines (Draw.io, MindMap, PDF, KDBX/2FA/SSH, Git &amp; LAN transfer) | Same |
-| **Links** | [Final Archive Release (v1.4.5)](https://github.com/scott20201225/marknote-pro-person/releases/tag/v1.4.5) | [GitHub Releases (Active)](https://github.com/scott20201225/marktext-pro-person/releases/latest) |
+| **Links** | [GitHub Releases](https://github.com/scott20201225/marknote-pro-person/releases/latest) | [GitHub Releases](https://github.com/scott20201225/marktext-pro-person/releases/latest) |
 
 ## Core Capabilities
 
@@ -158,8 +152,7 @@ flowchart LR
 
 ![platform](https://img.shields.io/static/v1.svg?label=Platform&message=Linux%20x64%20|%20macOS%20x64%2Farm64%20|%20Windows%20x64%2Farm64&style=for-the-badge)
 
-- **Recommended (Active Replacement)**: Download **[MarkTextPro Person Releases](https://github.com/scott20201225/marktext-pro-person/releases/latest)** and open your existing workspace folder directly.
-- **MarkNotePro Person Final Archive (v1.4.5)**: [https://github.com/scott20201225/marknote-pro-person/releases/tag/v1.4.5](https://github.com/scott20201225/marknote-pro-person/releases/tag/v1.4.5)
+- **GitHub Releases**: [https://github.com/scott20201225/marknote-pro-person/releases/latest](https://github.com/scott20201225/marknote-pro-person/releases/latest)
 - **Installers**: macOS `marknotepro-person-mac-(arm64|x64)-%version%.dmg` · Windows `marknotepro-person-win-(x64|arm64)-%version%-setup.exe` · Linux `deb / rpm / snap / tar.gz`
 
 ```bash
