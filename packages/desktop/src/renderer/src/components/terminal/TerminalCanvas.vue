@@ -618,12 +618,3 @@ body.frosted-opaque .disconnected-card {
   -webkit-backdrop-filter: none;
 }
 </style>
-
-<style>
-body.frosted-opaque .terminal-search-bar,
-body.frosted-opaque .disconnected-card {
-  background: var(--floatBgColor, #2d3139);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-</style>
