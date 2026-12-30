@@ -16,7 +16,7 @@ const layoutStore = useLayoutStore()
 const editorStore = useEditorStore()
 const { zoom } = storeToRefs(preferencesStore)
 const { currentFile } = storeToRefs(editorStore)
-const { rightColumn, sideBarWidth, noteNavigationMode, noteListWidth } = storeToRefs(layoutStore)
+const { rightColumn, sideBarWidth, noteNavigationMode, noteListWidth, showSideBar, showGitDrawer, gitDrawerHeight } = storeToRefs(layoutStore)
 let boundsSyncAnimationFrame = 0
 let removeOpenedListener: (() => void) | null = null
 let resizeObserver: ResizeObserver | null = null
@@ -29,15 +29,16 @@ const getBounds = (): DrawioBounds | null => {
     ? Math.min(noteListRect.right, rect.right)
     : rect.left
   const titleBarBottom = document.querySelector<HTMLElement>('.title-bar')?.getBoundingClientRect().bottom ?? 0
-  const top = Math.max(titleBarBottom, rect.top)
+  const top = Math.max(titleBarBottom, rect.top + 1)
   // BrowserView bounds are native content coordinates, while the DOM reports
   // CSS pixels. Keep GeoGebra aligned with Draw.io when the app is zoomed.
   const zoomFactor = window.electron.webFrame.getZoomFactor()
+  const insetLeft = Math.max(left, rect.left + 1)
   return {
-    x: left * zoomFactor,
+    x: insetLeft * zoomFactor,
     y: top * zoomFactor,
-    width: Math.max(1, rect.right - left) * zoomFactor,
-    height: Math.max(1, rect.bottom - top) * zoomFactor
+    width: Math.max(1, rect.right - 1 - insetLeft) * zoomFactor,
+    height: Math.max(1, rect.bottom - 1 - top) * zoomFactor
   }
 }
 
@@ -54,7 +55,9 @@ const showGeoGebra = async (): Promise<void> => {
   await window.electron.ipcRenderer.invoke('mt::geogebra::show', bounds)
 }
 
-const resumeAfterHostOverlay = (): void => {
+const resumeAfterHostOverlay = (event?: Event): void => {
+  const surfaces = (event as CustomEvent<{ surfaces?: string[] }> | undefined)?.detail?.surfaces
+  if (Array.isArray(surfaces) && !surfaces.includes('geogebra')) return
   if (currentFile.value?.isGeoGebra) {
     void showGeoGebra().then(() => {
       if (surfaceRef.value) surfaceRef.value.style.backgroundImage = ''
@@ -120,8 +123,11 @@ onMounted(() => {
 })
 
 watch(zoom, () => syncBoundsDuringZoom())
-watch([rightColumn, sideBarWidth, noteNavigationMode, noteListWidth], () => {
-  nextTick(syncBoundsAfterLayout)
+watch([rightColumn, sideBarWidth, noteNavigationMode, noteListWidth, showSideBar, showGitDrawer, gitDrawerHeight], () => {
+  nextTick(() => {
+    syncBounds()
+    syncBoundsAfterLayout()
+  })
 })
 
 onBeforeUnmount(() => {
